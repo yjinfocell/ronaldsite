@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+    <title>Ronald Leão | Personal Trainer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, sans-serif;
+            background: linear-gradient(145deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        .container {
+            max-width: 500px;
+            width: 100%;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 48px;
+            padding: 32px 20px 48px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Header do Perfil */
+        .profile-header {
+            text-align: center;
+            margin-bottom: 32px;
+            animation: fadeInDown 0.6s ease;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .avatar {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 16px;
+            border: 4px solid #f39c12;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s;
+        }
+
+        .avatar:hover {
+            transform: scale(1.05);
+        }
+
+        .username {
+            font-size: 28px;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(243, 156, 18, 0.2);
+            backdrop-filter: blur(5px);
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 12px;
+            color: #f39c12;
+            font-weight: 600;
+            margin-bottom: 12px;
+            border: 1px solid rgba(243, 156, 18, 0.3);
+        }
+
+        .bio {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.6;
+            max-width: 280px;
+            margin: 0 auto;
+        }
+
+        /* Contador / Estatísticas */
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin: 24px 0 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 20px;
+            font-weight: 800;
+            color: #f39c12;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.6);
+            text-transform: uppercase;
+        }
+
+        /* Links */
+        .links-container {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 32px;
+        }
+
+        .link-card {
+            background: white;
+            border-radius: 60px;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            cursor: pointer;
+            position: relative;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            animation: fadeInUp 0.5s ease backwards;
+        }
+
+        .link-card:nth-child(1) { animation-delay: 0.05s; }
+        .link-card:nth-child(2) { animation-delay: 0.1s; }
+        .link-card:nth-child(3) { animation-delay: 0.15s; }
+        .link-card:nth-child(4) { animation-delay: 0.2s; }
+        .link-card:nth-child(5) { animation-delay: 0.25s; }
+        .link-card:nth-child(6) { animation-delay: 0.3s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .link-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+        }
+
+        .link-card:active {
+            transform: translateY(0);
+        }
+
+        .link-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            background: #f0f0f0;
+        }
+
+        .link-content {
+            flex: 1;
+        }
+
+        .link-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 4px;
+        }
+
+        .link-subtitle {
+            font-size: 12px;
+            color: #6c757d;
+        }
+
+        /* Arrow indicador */
+        .link-arrow {
+            color: #cbd5e0;
+            transition: transform 0.2s, color 0.2s;
+        }
+
+        .link-card:hover .link-arrow {
+            transform: translateX(4px);
+            color: #f39c12;
+        }
+
+        /* Botão CTA principal */
+        .cta-button {
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+            border-radius: 60px;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            text-decoration: none;
+            transition: all 0.25s;
+            cursor: pointer;
+            border: none;
+            width: 100%;
+            font-size: 16px;
+            font-weight: 700;
+            color: white;
+            margin-top: 8px;
+            box-shadow: 0 8px 20px rgba(243, 156, 18, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(243, 156, 18, 0.4);
+        }
+
+        .cta-button:active {
+            transform: translateY(0);
+        }
+
+        /* Redes sociais */
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 32px;
+        }
+
+        .social-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.25s;
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .social-icon:hover {
+            transform: scale(1.1);
+            background: rgba(243, 156, 18, 0.3);
+            border-color: #f39c12;
+        }
+
+        .social-icon svg {
+            width: 22px;
+            height: 22px;
+            fill: white;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .footer-text {
+            font-size: 10px;
+            color: rgba(255, 255, 255, 0.5);
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .footer-text a {
+            color: rgba(255, 255, 255, 0.5);
+            text-decoration: none;
+        }
+
+        .footer-text a:hover {
+            color: #f39c12;
+        }
+
+        /* Toast de notificação */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 60px;
+            font-size: 14px;
+            z-index: 1000;
+            transition: transform 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 24px 16px 40px;
+            }
+            
+            .link-title {
+                font-size: 14px;
+            }
+            
+            .link-icon {
+                width: 44px;
+                height: 44px;
+                font-size: 22px;
+            }
+            
+            .username {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header do Perfil -->
+        <div class="profile-header">
+            <img class="avatar" src="https://via.placeholder.com/110x110/2c3e50/f39c12?text=🦁" alt="Ronald Leão">
+            <h1 class="username">🦁 Ronald Leão</h1>
+            <div class="badge">Personal Trainer | CREF 123456-F</div>
+            <p class="bio">💪 Transformando vidas através do treino inteligente | Mais de 500 alunos transformados</p>
+        </div>
+
+        <!-- Mini estatísticas -->
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number">10+</div>
+                <div class="stat-label">Anos</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">500+</div>
+                <div class="stat-label">Alunos</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">98%</div>
+                <div class="stat-label">Satisfação</div>
+            </div>
+        </div>
+
+        <!-- Links principais -->
+        <div class="links-container">
+            <!-- WhatsApp -->
+            <div class="link-card" data-url="https://wa.me/5511999999999?text=Ol%C3%A1%20Ronald!%20Vim%20pelo%20seu%20LinkTree%20e%20quero%20saber%20mais%20sobre%20seus%20treinos">
+                <div class="link-icon">💬</div>
+                <div class="link-content">
+                    <div class="link-title">Fale com Ronald</div>
+                    <div class="link-subtitle">Atendimento personalizado via WhatsApp</div>
+                </div>
+                <div class="link-arrow">→</div>
+            </div>
+
+            <!-- Planos -->
+            <div class="link-card" data-url="#planos" onclick="showPlanoModal(event)">
+                <div class="link-icon">💰</div>
+                <div class="link-content">
+                    <div class="link-title">Planos e Valores</div>
+                    <div class="link-subtitle">A partir de R$ 150/mês</div>
+                </div>
+                <div class="link-arrow">→</div>
+            </div>
+
+            <!-- Treinos Online -->
+            <div class="link-card" data-url="https://wa.me/5511999999999?text=Quero%20saber%20sobre%20os%20treinos%20ONLINE">
+                <div class="link-icon">📱</div>
+                <div class="link-content">
+                    <div class="link-title">Treino Online</div>
+                    <div class="link-subtitle">Planilhas + correção por vídeo</div>
+                </div>
+                <div class="link-arrow">→</div>
+            </div>
+
+            <!-- Horários -->
+            <div class="link-card" data-url="#horarios" onclick="showHorarioModal(event)">
+                <div class="link-icon">⏰</div>
+                <div class="link-content">
+                    <div class="link-title">Horários Disponíveis</div>
+                    <div class="link-subtitle">Segunda a Sábado | Manhã/Tarde/Noite</div>
+                </div>
+                <div class="link-arrow">→</div>
+            </div>
+
+            <!-- Agendar Avaliação -->
+            <div class="link-card" data-url="https://wa.me/5511999999999?text=Quero%20agendar%20minha%20AVALIAÇÃO%20FÍSICA%20gratuita!">
+                <div class="link-icon">📋</div>
+                <div class="link-content">
+                    <div class="link-title">Avaliação Física Grátis</div>
+                    <div class="link-subtitle">Promoção do mês - Garanta a sua!</div>
+                </div>
+                <div class="link-arrow">→</div>
+            </div>
+
+            <!-- Instagram -->
+            <div class="link-card" data-url="https://instagram.com/ronaldleao_personal">
+                <div class="link-icon">📸</div>
+                <div class="link-content">
+                    <div class="link-title">Instagram</div>
+                    <div class="link-subtitle">Veja resultados e dicas diárias</div>
+                </div>
+                <div class="link-arrow">→</div>
+            </div>
+        </div>
+
+        <!-- Botão CTA principal -->
+        <button class="cta-button" onclick="openLink('https://wa.me/5511999999999?text=Quero%20COMEÇAR%20hoje!')">
+            🏋️‍♂️ QUERO COMEÇAR AGORA 🏋️‍♂️
+        </button>
+
+        <!-- Redes Sociais extras -->
+        <div class="social-links">
+            <div class="social-icon" onclick="openLink('https://instagram.com/ronaldleao_personal')">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 2C9.2912 2 8.94131 2 7.86907 2.05643C7.03985 2.07241 6.21934 2.22888 5.44244 2.51919C4.78781 2.77878 4.23476 3.11738 3.67043 3.68172C3.11738 4.23476 2.76749 4.78781 2.51919 5.45372C2.27088 6.08578 2.10158 6.80813 2.05643 7.88036C2.01129 8.94131 2 9.27991 2 12C2 14.7088 2 15.0474 2.05643 16.1196C2.10158 17.1919 2.28217 17.9255 2.51919 18.5576C2.77878 19.2122 3.11738 19.7652 3.67043 20.3296C4.23476 20.8826 4.78781 21.2325 5.44244 21.4808C6.08578 21.7291 6.80813 21.8984 7.86907 21.9436C8.94131 21.9887 9.27991 22 12 22C14.7088 22 15.0474 22 16.1196 21.9436C17.1806 21.8984 17.9142 21.7178 18.5463 21.4808C19.2137 21.2306 19.8184 20.8377 20.3183 20.3296C20.8826 19.7652 21.2212 19.2009 21.4695 18.5576C21.7178 17.9142 21.8871 17.1919 21.9436 16.1196C21.9887 15.0587 22 14.7201 22 12C22 9.2912 21.9887 8.9526 21.9436 7.88036C21.9225 7.05065 21.7622 6.23037 21.4695 5.45372C21.2189 4.78649 20.8261 4.18182 20.3183 3.68172C19.754 3.11738 19.2122 2.77878 18.5463 2.51919C17.7686 2.23315 16.9482 2.08051 16.1196 2.06772C15.0474 2.01129 14.7088 2 12 2Z"/>
+                </svg>
+            </div>
+            <div class="social-icon" onclick="openLink('https://youtube.com/@ronaldleao')">
+                <svg viewBox="0 0 24 24">
+                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.376.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.376-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                </svg>
+            </div>
+            <div class="social-icon" onclick="openLink('https://tiktok.com/@ronaldleao')">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v3.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.76-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div class="footer-text">
+                <a href="#" onclick="showPolitica(event)">Política de Privacidade</a>
+                <span>•</span>
+                <a href="#" onclick="showTermos(event)">Termos de Uso</a>
+                <span>•</span>
+                <a href="#" onclick="openLink('https://wa.me/5511999999999')">Suporte</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast de notificação -->
+    <div id="toast" class="toast">🔗 Link copiado!</div>
+
+    <script>
+        // Configurações
+        const DEFAULT_WHATSAPP = "5511999999999"; // Altere para seu número real
+
+        // Função para abrir links
+        function openLink(url) {
+            if (url && url !== '#') {
+                window.open(url, '_blank');
+            }
+        }
+
+        // Mostrar modal de planos (simples)
+        function showPlanoModal(event) {
+            event.stopPropagation();
+            const planosMsg = `💰 *PLANOS RONALD LEÃO* 💰
+
+*🔥 Plano Mensal* - R$ 250
+• 3 treinos/semana presenciais
+• Acompanhamento online
+• Avaliação mensal
+
+*💪 Trimestral* - R$ 600 (economia R$150)
+• Mesmos benefícios + bônus
+
+*🏆 Semestral* - R$ 1000 (economia R$500)
+• + Avaliação bioimpedância
+
+*📱 Online* - R$ 150
+• Planilhas + correção por vídeo
+
+*Aceito PIX, cartão e parcelamento!*
+
+Quer saber qual o melhor plano pra você? Me chame no WhatsApp!`;
+            
+            // Copiar mensagem e abrir WhatsApp
+            navigator.clipboard.writeText(planosMsg.replace(/\*/g, ''));
+            showToast("📋 Plano copiado! Cole no WhatsApp");
+            
+            setTimeout(() => {
+                openLink(`https://wa.me/${DEFAULT_WHATSAPP}?text=${encodeURIComponent("Quero saber mais sobre os planos!")}`);
+            }, 500);
+        }
+
+        // Mostrar horários
+        function showHorarioModal(event) {
+            event.stopPropagation();
+            const horariosMsg = `⏰ *HORÁRIOS RONALD LEÃO* ⏰
+
+*Segunda a Sexta:*
+🌅 Manhã: 06h - 10h
+🌞 Tarde: 14h - 17h
+🌙 Noite: 18h - 21h
+
+*Sábado:*
+☀️ 08h - 12h
+
+📍 Academia parceira: Fitness Power
+Rua das Acácias, 123 - Recife
+
+*Marque sua aula experimental gratuita!*
+
+Qual horário funciona melhor pra você?`;
+            
+            navigator.clipboard.writeText(horariosMsg.replace(/\*/g, ''));
+            showToast("📋 Horários copiados!");
+            
+            setTimeout(() => {
+                openLink(`https://wa.me/${DEFAULT_WHATSAPP}?text=${encodeURIComponent("Quero saber os horários disponíveis!")}`);
+            }, 500);
+        }
+
+        // Política
+        function showPolitica(event) {
+            event.preventDefault();
+            showToast("📄 Solicite nossa política via WhatsApp");
+            setTimeout(() => {
+                openLink(`https://wa.me/${DEFAULT_WHATSAPP}?text=${encodeURIComponent("Quero receber a Política de Privacidade")}`);
+            }, 300);
+        }
+
+        function showTermos(event) {
+            event.preventDefault();
+            showToast("📄 Solicite nossos Termos via WhatsApp");
+            setTimeout(() => {
+                openLink(`https://wa.me/${DEFAULT_WHATSAPP}?text=${encodeURIComponent("Quero receber os Termos de Uso")}`);
+            }, 300);
+        }
+
+        // Toast notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2000);
+        }
+
+        // Adicionar evento de clique nos cards de link
+        document.querySelectorAll('.link-card').forEach(card => {
+            const url = card.getAttribute('data-url');
+            if (url && url !== '#' && !url.startsWith('#')) {
+                card.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    openLink(url);
+                });
+            }
+        });
+
+        // Prevenir que modais propagem
+        window.showPlanoModal = showPlanoModal;
+        window.showHorarioModal = showHorarioModal;
+        window.showPolitica = showPolitica;
+        window.showTermos = showTermos;
+        window.openLink = openLink;
+    </script>
+</body>
+</html>
